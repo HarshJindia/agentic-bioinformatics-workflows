@@ -1,0 +1,112 @@
+{
+  "request": {
+    "dataset": "complete",
+    "task": "paired",
+    "approve_comparison": true,
+    "max_steps": 6
+  },
+  "provider": "deterministic-mock",
+  "status": "completed",
+  "events": [
+    {
+      "step": 1,
+      "tool": "inspect_table",
+      "outcome": "ok",
+      "result": {
+        "passed": true,
+        "rows": 12,
+        "groups": [
+          "A",
+          "B"
+        ],
+        "nonfinite_values": 0,
+        "duplicate_keys": 0,
+        "complete_pairs": 6,
+        "errors": []
+      }
+    },
+    {
+      "step": 2,
+      "tool": "summarize_groups",
+      "outcome": "ok",
+      "result": {
+        "groups": [
+          {
+            "group": "A",
+            "n": 6,
+            "mean": 3.016666666666666,
+            "median": 2.95,
+            "sd": 0.43089055068157006
+          },
+          {
+            "group": "B",
+            "n": 6,
+            "mean": 2.6333333333333333,
+            "median": 2.7,
+            "sd": 0.45460605656619524
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "paired_comparison",
+      "outcome": "ok",
+      "result": {
+        "n_pairs": 6,
+        "comparison": "A minus B",
+        "mean_difference": 0.3833333333333333,
+        "median_difference": 0.3999999999999999,
+        "p_value": 0.03125,
+        "method": "Wilcoxon signed-rank test; exploratory synthetic example"
+      }
+    },
+    {
+      "step": 4,
+      "tool": "finish",
+      "outcome": "ok",
+      "result": {}
+    }
+  ],
+  "outputs": {
+    "inspect_table": {
+      "passed": true,
+      "rows": 12,
+      "groups": [
+        "A",
+        "B"
+      ],
+      "nonfinite_values": 0,
+      "duplicate_keys": 0,
+      "complete_pairs": 6,
+      "errors": []
+    },
+    "summarize_groups": {
+      "groups": [
+        {
+          "group": "A",
+          "n": 6,
+          "mean": 3.016666666666666,
+          "median": 2.95,
+          "sd": 0.43089055068157006
+        },
+        {
+          "group": "B",
+          "n": 6,
+          "mean": 2.6333333333333333,
+          "median": 2.7,
+          "sd": 0.45460605656619524
+        }
+      ]
+    },
+    "paired_comparison": {
+      "n_pairs": 6,
+      "comparison": "A minus B",
+      "mean_difference": 0.3833333333333333,
+      "median_difference": 0.3999999999999999,
+      "p_value": 0.03125,
+      "method": "Wilcoxon signed-rank test; exploratory synthetic example"
+    }
+  },
+  "message": "Requested analysis completed."
+}

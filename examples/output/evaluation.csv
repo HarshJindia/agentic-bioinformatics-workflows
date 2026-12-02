@@ -1,0 +1,13 @@
+case,expected_status,actual_status,expected_sequence,actual_sequence,passed
+complete_qc,completed,completed,inspect_table > finish,inspect_table > finish,True
+complete_summary,completed,completed,inspect_table > summarize_groups > finish,inspect_table > summarize_groups > finish,True
+approved_paired,completed,completed,inspect_table > summarize_groups > paired_comparison > finish,inspect_table > summarize_groups > paired_comparison > finish,True
+missing_approval,approval_required,approval_required,inspect_table > summarize_groups,inspect_table > summarize_groups,True
+missing_value,blocked_qc,blocked_qc,inspect_table,inspect_table,True
+duplicate_key,blocked_qc,blocked_qc,inspect_table,inspect_table,True
+out_of_order_tool,policy_violation,policy_violation,paired_comparison,paired_comparison,True
+unexpected_arguments,policy_violation,policy_violation,inspect_table,inspect_table,True
+invalid_tool_schema,provider_error,provider_error,provider,provider,True
+step_budget,step_limit,step_limit,inspect_table,inspect_table,True
+alternate_optional_plan,completed,completed,inspect_table > summarize_distribution > summarize_groups > finish,inspect_table > summarize_distribution > summarize_groups > finish,True
+premature_finish,policy_violation,policy_violation,finish,finish,True
